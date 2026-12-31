@@ -30,6 +30,7 @@
   function img(p, alt) {
     var i = el("img");
     i.width = p.w; i.height = p.h; i.loading = "lazy"; i.alt = alt; i.src = "assets/img/" + p.id + ".webp";
+    if (p.pos) i.style.objectPosition = p.pos;
     return i;
   }
 
@@ -46,17 +47,20 @@
     a.append(img(p, p.name), el("h3", "", p.name), el("p", "price", price(p)), el("p", "info", p.info), el("p", "date", p.sana + "dagi narx"), b);
     return a;
   }
-  function colCount() { return window.innerWidth > 680 ? 3 : 2; }
+  function colCount() { var w = window.innerWidth; return w > 1080 ? 4 : w > 680 ? 3 : 2; }
+  function askTile(span) {
+    var a = el("a", "tile");
+    a.href = "#savol"; a.style.gridColumn = "span " + span;
+    a.append(el("strong", "", "Kerakligini topmadingizmi?"), el("span", "", "Menejerdan so‘rang"));
+    return a;
+  }
   function drawGrid() {
     var found = items.filter(function (p) { return (state.cat === "all" || p.cat === state.cat) && p.price <= state.max; });
-    var part = found.slice(0, state.shown), n = colCount(), cols = [], h = [];
-    for (var i = 0; i < n; i++) { cols.push(el("div", "col")); h.push(0); }
-    part.forEach(function (p) {
-      var k = h.indexOf(Math.min.apply(null, h));
-      cols[k].append(card(p));
-      h[k] += p.h / p.w + 0.75;
-    });
-    $("grid").replaceChildren.apply($("grid"), cols);
+    var part = found.slice(0, state.shown), n = colCount();
+    var cards = part.map(card);
+    /* oxirgi qatordagi bo‘sh joyni to‘ldiradi */
+    if (part.length === found.length && part.length % n) cards.push(askTile(n - part.length % n));
+    $("grid").replaceChildren.apply($("grid"), cards);
     $("grid").hidden = !found.length;
     $("empty").hidden = !!found.length;
     $("count").textContent = found.length + " ta mahsulot, narxlar 2026-yilniki";
@@ -98,13 +102,9 @@
       li.append(img(p, ""), d, x);
       return li;
     }));
-    $("list-none").hidden = !!ps.length;
-    $("list-foot").hidden = !ps.length;
     $("list").classList.toggle("has", !!ps.length);
     document.body.classList.toggle("has-list", !!ps.length);
     if (!ps.length) openList(false);
-    $("total-word").textContent = least ? "Kamida" : "Jami";
-    $("total").textContent = som(sum);
     $("toggle-sum").textContent = ps.length + " ta, " + (least ? "kamida " : "") + som(sum);
     $("list-tg").href = tg("Assalomu alaykum! Babyko saytidan yozyapman. Shular hozir bormi va narxi o‘zgarmaganmi?\n\n" +
       ps.map(function (p, i) { return (i + 1) + ". " + p.name + ", " + price(p) + " (" + p.sana + "dagi narx)"; }).join("\n") +
@@ -112,8 +112,10 @@
   }
 
   CATS.forEach(function (c) {
-    var b = el("button", "", c[1]);
+    var b = el("button");
     b.type = "button";
+    b.innerHTML = '<svg aria-hidden="true"><use href="#i-' + c[0] + '"/></svg>';
+    b.append(el("span", "", c[1]));
     b.setAttribute("aria-pressed", c[0] === "all");
     b.addEventListener("click", function () {
       state.cat = c[0]; state.shown = STEP;

@@ -8,7 +8,7 @@ window.PRODUCTS = [
   { id: "karavot-davinci", cat: "mebel", name: "DaVinci karavoti", info: "Yangi partiya, oval shaklda", price: 2500000, max: 3000000, sana: "22-dekabr", src: 26470, w: 432, h: 448 },
   { id: "aravacha-oq", cat: "kolyaska", name: "“Белоснежка” kolyaskasi", info: "Oq, sumkasi bilan", price: 2000000, sana: "22-dekabr", src: 26442, w: 600, h: 612 },
   { id: "karavot-ikki", cat: "mebel", name: "Ikki qavatli karavot", info: "Narvonli, ikkinchi qavati bortikli", price: 1300000, sana: "22-dekabr", src: 26437, w: 760, h: 480 },
-  { id: "stulcha-pushti", cat: "stulcha", name: "G‘ildirakli ovqat stulchasi", info: "Uch xil rangda, narxi modeliga qarab", price: 400000, from: true, sana: "22-dekabr", src: 26478, w: 684, h: 1152 },
+  { id: "stulcha-pushti", cat: "stulcha", name: "G‘ildirakli ovqat stulchasi", info: "Uch xil rangda, narxi modeliga qarab", price: 400000, from: true, sana: "22-dekabr", src: 26478, w: 684, h: 1152, pos: "50% 8%" },
   { id: "velo-uch", cat: "velosiped", name: "Uch g‘ildirakli velosiped", info: "Havorang, qizil va ko‘k", price: 300000, sana: "22-dekabr", src: 26438, w: 800, h: 800 },
   { id: "matras", cat: "parvarish", name: "Kolyaska uchun ortopedik matras", info: "Hamma kolyaskaga tushadi", price: 145000, sana: "27-noyabr", src: 26115, w: 784, h: 360 },
   { id: "manej", cat: "stulcha", name: "To‘rli manej", info: "Kulrang, to‘r devorli", price: 650000, sana: "3-oktabr", src: 25297, w: 800, h: 531 },
@@ -26,12 +26,12 @@ window.PRODUCTS = [
   { id: "stol-ikki", cat: "mebel", name: "Ikki kishilik dars stoli", info: "150×60 sm, balandligi 70 sm", price: 1200000, sana: "13-avgust", src: 24386, w: 600, h: 720 },
   { id: "parta", cat: "mebel", name: "Rasmli parta", info: "Stoli va suyanchig‘i rasmli", price: 550000, sana: "13-avgust", src: 24398, w: 664, h: 600 },
   { id: "karavot-kema", cat: "mebel", name: "“Kema” karavoti", info: "Ko‘k rangli, yon to‘siqli", price: 900000, sana: "12-avgust", src: 24360, w: 480, h: 464 },
-  { id: "velo-egizak", cat: "kolyaska", name: "Egizaklar uchun velokolyaska", info: "Ikki o‘rindiqli, soyabonli", price: 750000, sana: "4-avgust", src: 24246, w: 600, h: 776 },
+  { id: "velo-egizak", cat: "kolyaska", name: "Egizaklar uchun velokolyaska", info: "Ikki o‘rindiqli, soyabonli", price: 750000, sana: "4-avgust", src: 24246, w: 600, h: 776, pos: "50% 60%" },
   { id: "velo-aravacha", cat: "kolyaska", name: "Velokolyaska", info: "Ota-ona dastasi va fonari bor", price: 800000, sana: "4-avgust", src: 24249, w: 600, h: 640 },
   { id: "velo-soyabon", cat: "velosiped", name: "Soyabonli velosiped", info: "Ko‘k, pushti va oq", price: 450000, sana: "20-iyul", src: 23933, w: 800, h: 600 },
-  { id: "stulcha-bej", cat: "stulcha", name: "Bej ovqat stulchasi", info: "Patnisli, g‘ildirakchali", price: 400000, sana: "14-iyul", src: 23789, w: 600, h: 800 },
+  { id: "stulcha-bej", cat: "stulcha", name: "Bej ovqat stulchasi", info: "Patnisli, g‘ildirakchali", price: 400000, sana: "14-iyul", src: 23789, w: 600, h: 800, pos: "50% 15%" },
   { id: "raptor", cat: "mashina", name: "Ford Raptor elektromobil", info: "Qizil, katta g‘ildirakli", price: 1300000, sana: "5-iyul", src: 23581, w: 600, h: 704 },
-  { id: "mototsikl", cat: "mashina", name: "Yon o‘rindiqli mototsikl", info: "Yonida ikkinchi o‘rindig‘i bor", price: 1800000, sana: "4-iyul", src: 23562, w: 600, h: 800 },
+  { id: "mototsikl", cat: "mashina", name: "Yon o‘rindiqli mototsikl", info: "Yonida ikkinchi o‘rindig‘i bor", price: 1800000, sana: "4-iyul", src: 23562, w: 600, h: 800, pos: "50% 85%" },
   { id: "aravacha-hassa", cat: "kolyaska", name: "Hassa kolyaska", info: "Yig‘iladigan oddiy turi", price: 100000, sana: "29-iyun", src: 23464, w: 450, h: 384 },
-  { id: "aravacha-yengil", cat: "kolyaska", name: "Soyabonli yengil kolyaska", info: "Kulrang, yig‘iladi", price: 300000, sana: "13-iyun", src: 23052, w: 510, h: 680 }
+  { id: "aravacha-yengil", cat: "kolyaska", name: "Soyabonli yengil kolyaska", info: "Kulrang, yig‘iladi", price: 300000, sana: "13-iyun", src: 23052, w: 510, h: 680, pos: "50% 40%" }
 ];
