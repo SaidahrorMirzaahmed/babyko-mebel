@@ -114,7 +114,7 @@
   CATS.forEach(function (c) {
     var b = el("button");
     b.type = "button";
-    b.innerHTML = '<svg aria-hidden="true"><use href="#i-' + c[0] + '"/></svg>';
+    b.innerHTML = '<svg aria-hidden="true"><use href="#c-' + c[0] + '"/></svg>';
     b.append(el("span", "", c[1]));
     b.setAttribute("aria-pressed", c[0] === "all");
     b.addEventListener("click", function () {
