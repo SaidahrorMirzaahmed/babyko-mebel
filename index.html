@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Babyko, Chust: kolyaska, bolalar mebeli va elektromobillar narxlari</title>
+<meta name="description" content="Chust shahridagi Babyko do‘koni: kolyaska, karavot, shkaf, ovqat stulchasi va bolalar elektromobillari. 33 ta mahsulotning surati va so‘mdagi narxi. Tel: +998 94 444 86 66.">
+<link rel="canonical" href="https://saidahrormirzaahmed.github.io/babyko-mebel/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:site_name" content="Babyko">
+<meta property="og:title" content="Babyko, Chust: kolyaska, bolalar mebeli va elektromobillar">
+<meta property="og:description" content="33 ta mahsulotning surati va so‘mdagi narxi. Byudjetingizga mosini tanlang va Telegramda so‘rang.">
+<meta property="og:url" content="https://saidahrormirzaahmed.github.io/babyko-mebel/">
+<meta property="og:image" content="https://saidahrormirzaahmed.github.io/babyko-mebel/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Babyko logotipi va do‘kondagi to‘q sariq kolyaska">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f9faf7">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero.webp" as="image">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"Babyko","image":"https://saidahrormirzaahmed.github.io/babyko-mebel/assets/img/dokon.webp","url":"https://saidahrormirzaahmed.github.io/babyko-mebel/","telephone":"+998944448666","address":{"@type":"PostalAddress","streetAddress":"Ipak yo‘li ko‘chasi, 19-uy","addressLocality":"Chust","addressRegion":"Namangan viloyati","addressCountry":"UZ"},"geo":{"@type":"GeoCoordinates","latitude":40.9941998,"longitude":71.2355743},"sameAs":["https://www.instagram.com/babyko_mebel/","https://t.me/babyko_mebel"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#narxlar">Narxlarga o‘tish</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#bosh" aria-label="Babyko, sahifa boshi"><img src="assets/img/logo-yashil.png" width="495" height="165" alt="babyko"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menyu</button>
+    <nav id="menu" class="menu" aria-label="Asosiy">
+      <a href="#narxlar">Narxlar</a>
+      <a href="#sovga">Sovg‘a</a>
+      <a href="#yetkazish">Yetkazish</a>
+      <a href="#manzil">Manzil</a>
+      <a class="menu-tel" href="tel:+998944448666">+998 94 444 86 66</a>
+    </nav>
+  </div>
+</header>
+
+<main id="bosh">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Chustdagi bolalar do‘koni: kolyaska, mebel va elektromobillar</h1>
+      <p>Bu yerda 33 ta mahsulotning surati va so‘mdagi narxi bor. Narxlar Telegram guruhimizda mijozlarga berilgan javoblardan olingan, har birining sanasi ko‘rsatilgan.</p>
+      <div class="hero-act">
+        <a class="btn" href="#narxlar">Narxlarni ko‘rish</a>
+        <a class="link" href="https://t.me/babyko_adm" data-tg="Assalomu alaykum! Babyko saytidan yozyapman." target="_blank" rel="noopener">Telegramda yozish</a>
+      </div>
+    </div>
+    <img class="hero-img" src="assets/img/hero.webp" width="591" height="800" alt="Babyko do‘konidagi to‘q sariq charm kolyaska, tilla rang ramkali" fetchpriority="high">
+  </section>
+
+  <section class="finder" id="narxlar" aria-labelledby="h-narx">
+    <div class="wrap">
+      <div class="finder-head">
+        <h2 id="h-narx">Byudjetingizga mosini toping</h2>
+        <p>Yoqqanini ro‘yxatga qo‘shing, keyin hammasini bitta xabarda so‘raysiz. Hozirgi narxi va do‘konda borligini menejer aytadi.</p>
+      </div>
+      <div class="controls">
+        <div class="cats" role="group" aria-label="Mahsulot turi" id="cats"></div>
+        <div class="budget">
+          <label for="budget">Byudjet, ko‘pi bilan</label>
+          <output id="budget-out" for="budget">5 500 000 so‘m</output>
+          <input id="budget" type="range" min="100000" max="5500000" step="50000" value="5500000">
+        </div>
+      </div>
+      <div class="finder-body">
+        <div>
+          <p class="count" id="count" role="status"></p>
+          <div class="grid" id="grid"></div>
+          <div class="empty" id="empty" hidden>
+            <p>Bu narxda mahsulot topilmadi. Byudjetni oshiring yoki menejerdan so‘rang.</p>
+            <a class="link" href="https://t.me/babyko_adm" id="empty-tg" target="_blank" rel="noopener">Menejerga yozish</a>
+          </div>
+          <button class="btn-line more" id="more" type="button" hidden></button>
+        </div>
+        <aside class="list" id="list" aria-labelledby="h-list">
+          <button class="list-toggle" id="list-toggle" type="button" aria-expanded="false" aria-controls="list-in"><span id="toggle-sum"></span><span id="toggle-word">Ro‘yxatni ochish</span></button>
+          <div class="list-in" id="list-in">
+            <h3 id="h-list" tabindex="-1">Ro‘yxatingiz</h3>
+            <p class="list-none" id="list-none">Hali bo‘sh. Mahsulot ostidagi “Ro‘yxatga” tugmasini bosing.</p>
+            <ul id="list-ul"></ul>
+            <div id="list-foot" hidden>
+              <p class="total"><span id="total-word">Jami</span> <strong id="total"></strong></p>
+              <a class="btn wide" id="list-tg" href="https://t.me/babyko_adm" target="_blank" rel="noopener">Telegramda so‘rash</a>
+              <button class="link clear" id="clear" type="button">Ro‘yxatni tozalash</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="gift" id="sovga" aria-labelledby="h-gift">
+    <div class="wrap gift-in">
+      <img src="assets/img/sovga.webp" width="800" height="418" loading="lazy" alt="Bant va sharlar bilan bezatilgan, davlat raqamli ikkita qizil bolalar mashinasi">
+      <div>
+        <h2 id="h-gift">Mashinani bezatib, uyga olib boramiz</h2>
+        <p>Tug‘ilgan kun yoki to‘y uchun elektromobil olsangiz, bolaning o‘ziga “prava” va “texpasport” tayyorlaymiz, davlat raqami o‘rnatamiz, bant va shar bog‘laymiz. Chust shahri ichida yetkazish ham shu narxga kiradi.</p>
+        <p class="gift-price">100 000 so‘m <span>mashina narxiga qo‘shiladi</span></p>
+        <a class="btn" href="https://t.me/babyko_adm" data-tg="Assalomu alaykum! Babyko saytidan yozyapman. Bolalar mashinasini sovg‘a qilib bezatib berish xizmati (100 000 so‘m) kerak." target="_blank" rel="noopener">Sovg‘a buyurtma qilish</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="terms" id="yetkazish" aria-labelledby="h-terms">
+    <div class="wrap terms-in">
+      <div>
+        <h2 id="h-terms">Yetkazish va to‘lov</h2>
+        <dl>
+          <div><dt>Pop</dt><dd>100 000 so‘m</dd></div>
+          <div><dt>Toshkent, taksi orqali</dt><dd>100 000–150 000 so‘m</dd></div>
+          <div><dt>Boshqa viloyatlar</dt><dd>Pochta orqali, narxi kelishiladi</dd></div>
+          <div><dt>To‘lov</dt><dd>Faqat naqd pul</dd></div>
+          <div><dt>Bo‘lib to‘lash</dt><dd>Yo‘q</dd></div>
+        </dl>
+        <p class="note">Yetkazish narxlari taxminiy: ular 2026-yil iyul va sentabr oylaridagi buyurtmalardan olingan. Aniq summani menejer buyurtma paytida aytadi.</p>
+      </div>
+      <img src="assets/img/qator.webp" width="600" height="800" loading="lazy" alt="Babyko do‘konidagi kolyaskalar bo‘limi, ikki tomonda kolyaska terilgan javonlar">
+    </div>
+  </section>
+
+  <section class="visit" id="manzil" aria-labelledby="h-visit">
+    <div class="wrap visit-in">
+      <div class="visit-text">
+        <h2 id="h-visit">Do‘konga keling</h2>
+        <address>Chust shahri, Ipak yo‘li ko‘chasi, 19-uy</address>
+        <p>“Ravon” avtoservisi ro‘parasi, eski Qandzavod oldi. Avtokassadan Yangi shaharga tushishda chap tomonda.</p>
+        <p>Har kuni 8:00–21:00. Bu Google xaritadagi vaqt, kechqurun kelmoqchi bo‘lsangiz, oldin qo‘ng‘iroq qiling.</p>
+        <div class="visit-act">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=40.9941998,71.2355743" target="_blank" rel="noopener">Yo‘l ko‘rsatish</a>
+          <a class="btn-line" href="tel:+998944448666">+998 94 444 86 66</a>
+        </div>
+      </div>
+      <img src="assets/img/dokon.webp" width="760" height="887" loading="lazy" alt="Babyko do‘konining Ipak yo‘li ko‘chasidagi binosi">
+      <iframe title="Babyko do‘koni xaritada" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=40.9941998,71.2355743&amp;z=16&amp;hl=uz&amp;output=embed"></iframe>
+    </div>
+  </section>
+
+  <section class="ask" id="savol" aria-labelledby="h-ask">
+    <div class="wrap ask-in">
+      <img src="assets/img/beshik.webp" width="600" height="800" loading="lazy" alt="Do‘kondagi pashshaxonali ikkita elektr beshik">
+      <form id="form" novalidate>
+        <h2 id="h-ask">Ro‘yxatda yo‘q narsani so‘rang</h2>
+        <p>Do‘konda velosiped, samokat, avtokreslo, matras va chaqaloq kiyimlari ham bor. Nima kerakligini va bolaning yoshini yozing.</p>
+        <div class="field"><label for="f-name">Ismingiz</label><input id="f-name" name="name" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+        <div class="field"><label for="f-tel">Telefon raqamingiz</label><input id="f-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="90 123 45 67" aria-describedby="e-tel"><p class="err" id="e-tel"></p></div>
+        <div class="field"><label for="f-msg">Nima kerak?</label><textarea id="f-msg" name="msg" rows="3" placeholder="Masalan: 4 yoshli bolaga velosiped, 500 000 so‘mgacha" aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
+        <button class="btn" type="submit">Telegramda ochish</button>
+        <p class="note">Telegram tayyor xabar bilan ochiladi, yuborishni o‘zingiz bosasiz. Sayt ma’lumotingizni saqlamaydi.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="assets/img/logo-oq.png" width="495" height="165" alt="babyko" loading="lazy">
+    <p>Chust shahri, Ipak yo‘li ko‘chasi, 19-uy<br><a href="tel:+998944448666">+998 94 444 86 66</a></p>
+    <p><a href="https://www.instagram.com/babyko_mebel/" target="_blank" rel="noopener">Instagram: @babyko_mebel</a><br><a href="https://t.me/babyko_mebel" target="_blank" rel="noopener">Telegram guruh: @babyko_mebel</a></p>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Tezkor aloqa">
+  <a href="tel:+998944448666">Qo‘ng‘iroq</a>
+  <a class="bar-tg" href="https://t.me/babyko_adm" data-tg="Assalomu alaykum! Babyko saytidan yozyapman." target="_blank" rel="noopener">Telegram</a>
+</nav>
+
+<script src="assets/products.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
