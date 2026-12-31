@@ -1,15 +1,16 @@
 // Har bir narx t.me/babyko_mebel guruhidagi javobdan olingan.
 // src: narx yozilgan xabar raqami, sana: o‘sha xabar sanasi (2026). max: narx oraliq bo‘lsa yuqori chegarasi.
 window.PRODUCTS = [
+  { id: "aravacha-oq", cat: "kolyaska", name: "“Белоснежка” kolyaskasi", info: "Oq, sumkasi bilan", price: 2000000, sana: "22-dekabr", src: 26442, w: 600, h: 612 },
   { id: "komod", cat: "mebel", name: "Tortmali komod", info: "To‘rt tortma, usti bortikli", price: 1100000, sana: "29-dekabr", src: 26571, w: 600, h: 760 },
+  { id: "velo-uch", cat: "velosiped", name: "Uch g‘ildirakli velosiped", info: "Havorang, qizil va ko‘k", price: 300000, sana: "22-dekabr", src: 26438, w: 800, h: 800 },
+  { id: "raptor", cat: "mashina", name: "Ford Raptor elektromobil", info: "Qizil, katta g‘ildirakli", price: 1300000, sana: "5-iyul", src: 23581, w: 600, h: 704 },
   { id: "shkaf", cat: "mebel", name: "Oynali shkaf", info: "Oq, tilla rang chiziqli", price: 1400000, sana: "23-dekabr", src: 26481, w: 600, h: 800 },
   { id: "aravacha-yashil", cat: "kolyaska", name: "Oyoq yopqichli kolyaska", info: "Yashil va sariq rangi bor", price: 1000000, sana: "22-dekabr", src: 26475, w: 600, h: 720 },
   { id: "utv", cat: "mashina", name: "UTV elektromobil", info: "Ikki bola sig‘adi", price: 2300000, sana: "22-dekabr", src: 26445, w: 464, h: 619 },
   { id: "karavot-davinci", cat: "mebel", name: "DaVinci karavoti", info: "Yangi partiya, oval shaklda", price: 2500000, max: 3000000, sana: "22-dekabr", src: 26470, w: 432, h: 448 },
-  { id: "aravacha-oq", cat: "kolyaska", name: "“Белоснежка” kolyaskasi", info: "Oq, sumkasi bilan", price: 2000000, sana: "22-dekabr", src: 26442, w: 600, h: 612 },
   { id: "karavot-ikki", cat: "mebel", name: "Ikki qavatli karavot", info: "Narvonli, ikkinchi qavati bortikli", price: 1300000, sana: "22-dekabr", src: 26437, w: 760, h: 480 },
   { id: "stulcha-pushti", cat: "stulcha", name: "G‘ildirakli ovqat stulchasi", info: "Uch xil rangda, narxi modeliga qarab", price: 400000, from: true, sana: "22-dekabr", src: 26478, w: 684, h: 1152, pos: "50% 8%" },
-  { id: "velo-uch", cat: "velosiped", name: "Uch g‘ildirakli velosiped", info: "Havorang, qizil va ko‘k", price: 300000, sana: "22-dekabr", src: 26438, w: 800, h: 800 },
   { id: "matras", cat: "parvarish", name: "Kolyaska uchun ortopedik matras", info: "Hamma kolyaskaga tushadi", price: 145000, sana: "27-noyabr", src: 26115, w: 784, h: 360 },
   { id: "manej", cat: "stulcha", name: "To‘rli manej", info: "Kulrang, to‘r devorli", price: 650000, sana: "3-oktabr", src: 25297, w: 800, h: 531 },
   { id: "toplam", cat: "mebel", name: "Chaqaloq xonasi to‘plami", info: "Karavot, komod va shkaf", price: 5400000, sana: "1-oktabr", src: 25286, w: 736, h: 552 },
@@ -30,7 +31,6 @@ window.PRODUCTS = [
   { id: "velo-aravacha", cat: "kolyaska", name: "Velokolyaska", info: "Ota-ona dastasi va fonari bor", price: 800000, sana: "4-avgust", src: 24249, w: 600, h: 640 },
   { id: "velo-soyabon", cat: "velosiped", name: "Soyabonli velosiped", info: "Ko‘k, pushti va oq", price: 450000, sana: "20-iyul", src: 23933, w: 800, h: 600 },
   { id: "stulcha-bej", cat: "stulcha", name: "Bej ovqat stulchasi", info: "Patnisli, g‘ildirakchali", price: 400000, sana: "14-iyul", src: 23789, w: 600, h: 800, pos: "50% 15%" },
-  { id: "raptor", cat: "mashina", name: "Ford Raptor elektromobil", info: "Qizil, katta g‘ildirakli", price: 1300000, sana: "5-iyul", src: 23581, w: 600, h: 704 },
   { id: "mototsikl", cat: "mashina", name: "Yon o‘rindiqli mototsikl", info: "Yonida ikkinchi o‘rindig‘i bor", price: 1800000, sana: "4-iyul", src: 23562, w: 600, h: 800, pos: "50% 85%" },
   { id: "aravacha-hassa", cat: "kolyaska", name: "Hassa kolyaska", info: "Yig‘iladigan oddiy turi", price: 100000, sana: "29-iyun", src: 23464, w: 450, h: 384 },
   { id: "aravacha-yengil", cat: "kolyaska", name: "Soyabonli yengil kolyaska", info: "Kulrang, yig‘iladi", price: 300000, sana: "13-iyun", src: 23052, w: 510, h: 680, pos: "50% 40%" }

@@ -34,36 +34,60 @@
     return i;
   }
 
+  function icon(name) {
+    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    s.setAttribute("class", "ic"); s.setAttribute("aria-hidden", "true"); u.setAttribute("href", "#" + name); s.append(u);
+    return s;
+  }
+
   /* Mahsulotlar */
   function card(p) {
     var on = state.picked.indexOf(p.id) > -1;
     var a = el("article", "item" + (on ? " on" : ""));
     a.dataset.id = p.id;
-    var b = el("button", "", on ? "Ro‘yxatda" : "Ro‘yxatga");
+    var o = el("button", "photo");
+    o.type = "button"; o.setAttribute("aria-label", p.name + ": rasmni kattalashtirish");
+    o.append(img(p, p.name));
+    o.addEventListener("click", function () { view(p); });
+    var b = el("button", "add");
     b.type = "button";
     b.setAttribute("aria-pressed", on);
     b.setAttribute("aria-label", p.name + ": ro‘yxatga qo‘shish");
+    b.append(icon("u-plus"), icon("u-check"));
     b.addEventListener("click", function () { toggle(p.id); });
-    a.append(img(p, p.name), el("h3", "", p.name), el("p", "price", price(p)), el("p", "info", p.info), el("p", "date", p.sana + "dagi narx"), b);
+    var f = el("div", "row");
+    f.append(el("p", "date", p.sana + "dagi narx"), b);
+    a.append(o, el("h3", "", p.name), el("p", "price", som(p.price) + (p.max || p.from ? "dan" : "")), f);
     return a;
   }
-  function colCount() { var w = window.innerWidth; return w > 1080 ? 4 : w > 680 ? 3 : 2; }
-  function askTile(span) {
-    var a = el("a", "tile");
-    a.href = "#savol"; a.style.gridColumn = "span " + span;
-    a.append(el("strong", "", "Kerakligini topmadingizmi?"), el("span", "", "Menejerdan so‘rang"));
-    return a;
+
+  /* Katta rasm */
+  var shownP = null;
+  function view(p) {
+    shownP = p;
+    var i = $("v-img");
+    i.width = p.w; i.height = p.h; i.src = "assets/img/" + p.id + ".webp"; i.alt = p.name;
+    $("v-name").textContent = p.name; $("v-price").textContent = price(p);
+    $("v-info").textContent = p.info; $("v-date").textContent = "2026-yil " + p.sana + "dagi narx";
+    $("v-tg").href = tg("Assalomu alaykum! Babyko saytidan yozyapman. " + p.name + " hozir bormi? Saytda narxi " + price(p) + " (" + p.sana + "dagi narx).");
+    viewWord();
+    if (!$("view").open) $("view").showModal();
+    $("view").scrollTop = 0;
   }
+  function viewWord() {
+    if (shownP) $("v-add").textContent = state.picked.indexOf(shownP.id) > -1 ? "Ro‘yxatdan olish" : "Ro‘yxatga qo‘shish";
+  }
+  $("v-close").addEventListener("click", function () { $("view").close(); });
+  $("view").addEventListener("click", function (e) { if (e.target === this) this.close(); });
+  $("v-add").addEventListener("click", function () { toggle(shownP.id); $("view").close(); });
+
   function drawGrid() {
     var found = items.filter(function (p) { return (state.cat === "all" || p.cat === state.cat) && p.price <= state.max; });
-    var part = found.slice(0, state.shown), n = colCount();
-    var cards = part.map(card);
-    /* oxirgi qatordagi bo‘sh joyni to‘ldiradi */
-    if (part.length === found.length && part.length % n) cards.push(askTile(n - part.length % n));
-    $("grid").replaceChildren.apply($("grid"), cards);
+    var part = found.slice(0, state.shown);
+    $("grid").replaceChildren.apply($("grid"), part.map(card));
     $("grid").hidden = !found.length;
     $("empty").hidden = !!found.length;
-    $("count").textContent = found.length + " ta mahsulot, narxlar 2026-yilniki";
+    $("count").textContent = found.length + " ta mahsulot";
     var rest = found.length - part.length;
     $("more").hidden = rest < 1;
     $("more").textContent = "Yana " + rest + " tasini ko‘rsatish";
@@ -75,14 +99,13 @@
   function toggle(id) {
     var i = state.picked.indexOf(id);
     if (i > -1) state.picked.splice(i, 1); else state.picked.push(id);
-    save(); marks(); drawList();
+    save(); marks(); drawList(); viewWord();
   }
   function marks() {
     document.querySelectorAll(".item").forEach(function (a) {
-      var on = state.picked.indexOf(a.dataset.id) > -1, b = a.querySelector("button");
+      var on = state.picked.indexOf(a.dataset.id) > -1, b = a.querySelector(".add");
       a.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on);
-      b.textContent = on ? "Ro‘yxatda" : "Ro‘yxatga";
     });
   }
   function openList(open) {
@@ -121,6 +144,8 @@
       state.cat = c[0]; state.shown = STEP;
       document.querySelectorAll("#cats button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
       drawGrid();
+      b.scrollIntoView({ block: "nearest", inline: "center" });
+      if ($("cats").getBoundingClientRect().top < 80 && window.scrollY > 200) $("narxlar").scrollIntoView();
     });
     $("cats").append(b);
   });
@@ -128,27 +153,33 @@
   function onBudget() {
     state.max = +range.value; state.shown = STEP;
     $("budget-out").textContent = som(state.max);
+    $("narx-word").textContent = state.max < +range.max ? num(state.max) + " gacha" : "Narx";
+    $("narx-btn").classList.toggle("set", state.max < +range.max);
     range.setAttribute("aria-valuetext", som(state.max));
     range.style.setProperty("--p", (state.max - range.min) / (range.max - range.min) * 100 + "%");
     drawGrid();
   }
   range.addEventListener("input", onBudget);
+  $("narx-btn").addEventListener("click", function () {
+    var box = $("budget-box");
+    box.hidden = !box.hidden;
+    this.setAttribute("aria-expanded", !box.hidden);
+    if (!box.hidden) range.focus({ preventScroll: true });
+  });
   $("more").addEventListener("click", function () {
     var first = state.shown;
     state.shown = 999; drawGrid();
     var all = items.filter(function (p) { return (state.cat === "all" || p.cat === state.cat) && p.price <= state.max; });
-    var next = all[first] && document.querySelector('[data-id="' + all[first].id + '"] button');
+    var next = all[first] && document.querySelector('[data-id="' + all[first].id + '"] .photo');
     if (next) next.focus({ preventScroll: true });
   });
   $("clear").addEventListener("click", function () { state.picked = []; save(); marks(); drawList(); });
   $("list-toggle").addEventListener("click", function () { openList(!$("list").classList.contains("open")); });
-  var cols = colCount();
-  window.addEventListener("resize", function () { if (colCount() !== cols) { cols = colCount(); drawGrid(); } });
   onBudget(); drawList();
 
   /* Menyu */
   var mb = document.querySelector(".menu-btn"), menu = $("menu");
-  function setMenu(o) { menu.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); mb.textContent = o ? "Yopish" : "Menyu"; }
+  function setMenu(o) { menu.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); mb.setAttribute("aria-label", o ? "Menyuni yopish" : "Menyu"); $("menu-ic").setAttribute("href", o ? "#u-x" : "#u-menu"); }
   mb.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
   menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", function (e) {
