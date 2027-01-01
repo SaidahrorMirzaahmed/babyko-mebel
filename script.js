@@ -40,21 +40,59 @@
     return s;
   }
 
+  /* Harakat: telefonda yoki kompyuterda "harakatni kamaytirish" yoqilgan bo‘lsa, ishlamaydi */
+  var calm = window.matchMedia("(prefers-reduced-motion:reduce)");
+  var seen = "IntersectionObserver" in window && new IntersectionObserver(function (es) {
+    es.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+      var n = e.target;
+      seen.unobserve(n);
+      n.style.setProperty("--d", Math.min(i, 5) * 0.07 + "s");
+      n.classList.add("chiq"); n.classList.remove("kut");
+      setTimeout(function () { n.classList.remove("chiq"); }, 1200);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  function reveal(nodes) {
+    if (!seen || calm.matches) return;
+    nodes.forEach(function (n) { n.classList.add("kut"); seen.observe(n); });
+  }
+  function fly(from) {
+    if (calm.matches || !from.animate) return;
+    var r = from.getBoundingClientRect(), c = from.cloneNode();
+    c.className = "uchar"; c.alt = "";
+    c.style.cssText += ";left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px";
+    document.body.append(c);
+    var x = 60 - r.left - r.width / 2, y = window.innerHeight - 50 - r.top - r.height / 2;
+    c.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + x + "px," + y + "px) scale(.15)", opacity: .5 }], { duration: 550, easing: "cubic-bezier(.5,0,.3,1)" });
+    setTimeout(function () { c.remove(); }, 540);
+  }
+  var hero = $("hero"), tick = false;
+  function walk() {
+    tick = false;
+    var p = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
+    hero.classList.toggle("past", p === 1);
+    hero.style.setProperty("--p", calm.matches ? 0 : p.toFixed(4));
+  }
+  function onScroll() { if (!tick) { tick = true; requestAnimationFrame(walk); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  walk();
+
   /* Mahsulotlar */
   function card(p) {
     var on = state.picked.indexOf(p.id) > -1;
     var a = el("article", "item" + (on ? " on" : ""));
     a.dataset.id = p.id;
-    var o = el("button", "photo");
+    var o = el("button", "photo" + (p.id === "belanchak" || p.id === "shezlong" ? " tebranadi" : /^(kolyaska|mashina|velosiped)$/.test(p.cat) ? " yuradi" : ""));
     o.type = "button"; o.setAttribute("aria-label", p.name + ": rasmni kattalashtirish");
-    o.append(img(p, p.name));
+    var z = el("span", "zoom", "Kattaroq ko‘rish");
+    o.append(img(p, p.name), z);
     o.addEventListener("click", function () { view(p); });
     var b = el("button", "add");
     b.type = "button";
     b.setAttribute("aria-pressed", on);
     b.setAttribute("aria-label", p.name + ": ro‘yxatga qo‘shish");
     b.append(icon("u-plus"), icon("u-check"));
-    b.addEventListener("click", function () { toggle(p.id); });
+    b.addEventListener("click", function () { if (state.picked.indexOf(p.id) < 0) fly(o.firstChild); toggle(p.id); });
     var f = el("div", "row");
     f.append(el("p", "date", p.sana + "dagi narx"), b);
     a.append(o, el("h3", "", p.name), el("p", "price", som(p.price) + (p.max || p.from ? "dan" : "")), f);
@@ -81,11 +119,12 @@
   $("view").addEventListener("click", function (e) { if (e.target === this) this.close(); });
   $("v-add").addEventListener("click", function () { toggle(shownP.id); $("view").close(); });
 
-  function drawGrid() {
+  function drawGrid(from) {
     var found = items.filter(function (p) { return (state.cat === "all" || p.cat === state.cat) && p.price <= state.max; });
     var part = found.slice(0, state.shown);
     $("grid").replaceChildren.apply($("grid"), part.map(card));
     $("grid").hidden = !found.length;
+    if (from >= 0) reveal([].slice.call($("grid").children, from));
     $("empty").hidden = !!found.length;
     $("count").textContent = found.length + " ta mahsulot";
     var rest = found.length - part.length;
@@ -143,9 +182,9 @@
     b.addEventListener("click", function () {
       state.cat = c[0]; state.shown = STEP;
       document.querySelectorAll("#cats button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); });
-      drawGrid();
+      drawGrid(0);
       b.scrollIntoView({ block: "nearest", inline: "center" });
-      if ($("cats").getBoundingClientRect().top < 80 && window.scrollY > 200) $("narxlar").scrollIntoView();
+      if ($("narxlar").getBoundingClientRect().top < 0) $("narxlar").scrollIntoView();
     });
     $("cats").append(b);
   });
@@ -168,7 +207,7 @@
   });
   $("more").addEventListener("click", function () {
     var first = state.shown;
-    state.shown = 999; drawGrid();
+    state.shown = 999; drawGrid(first);
     var all = items.filter(function (p) { return (state.cat === "all" || p.cat === state.cat) && p.price <= state.max; });
     var next = all[first] && document.querySelector('[data-id="' + all[first].id + '"] .photo');
     if (next) next.focus({ preventScroll: true });
@@ -176,6 +215,7 @@
   $("clear").addEventListener("click", function () { state.picked = []; save(); marks(); drawList(); });
   $("list-toggle").addEventListener("click", function () { openList(!$("list").classList.contains("open")); });
   onBudget(); drawList();
+  reveal([].slice.call(document.querySelectorAll(".item, .info > .card")));
 
   /* Menyu */
   var mb = document.querySelector(".menu-btn"), menu = $("menu");
