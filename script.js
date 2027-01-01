@@ -77,6 +77,51 @@
   window.addEventListener("resize", onScroll);
   walk();
 
+  /* Sichqoncha yoki trekpad bilan tez tepaga surilsa, mahsulotlar boshida to‘xtaydi.
+     Rasmga o‘tish uchun yana bir marta suriladi. */
+  var root = document.documentElement, wall = null;
+  function wallY() { return Math.round($("narxlar").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight + 1); }
+  function jump(y) { window.scrollTo({ top: y, behavior: "instant" }); }
+  function free() { if (wall) { clearTimeout(wall.quiet); wall = null; root.classList.remove("tur"); } }
+  function hold(to) {
+    var from = window.scrollY, t0 = performance.now(), me = wall = { t: t0, size: Infinity, quiet: 0 };
+    root.classList.add("tur");
+    me.quiet = setTimeout(free, 300);
+    (function glide(now) {
+      if (wall !== me) return;
+      var k = calm.matches ? 1 : Math.min(1, Math.max(0, now - t0) / 260);
+      jump(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(glide);
+    })(t0);
+  }
+  /* Barmoq mahsulotlar boshidan o‘tib ketsa, qo‘yib yuborilganda o‘sha yerga qaytadi */
+  var low = false;
+  window.addEventListener("touchstart", function (e) {
+    if (e.touches.length > 1) return;
+    root.classList.remove("qayt");
+    low = window.scrollY > wallY() + 2;
+  }, { passive: true });
+  var lastY = window.scrollY, lastUp = 0;
+  window.addEventListener("wheel", function (e) {
+    if (e.ctrlKey) return;
+    var size = Math.abs(e.deltaY), now = performance.now();
+    lastUp = e.deltaY < 0 ? now : 0;
+    if (!wall) return;
+    /* Inersiya kamayib boradi: kuch birdan oshsa, bu yangi surish */
+    if (e.deltaY > 0 || (now - wall.t > 350 && size > wall.size * 1.6 + 8)) { free(); return; }
+    wall.size = size;
+    clearTimeout(wall.quiet);
+    wall.quiet = setTimeout(free, Math.max(140, 300 - (now - wall.t)));
+  }, { passive: true });
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY, step = lastY - y, from = lastY;
+    lastY = y;
+    if (low && y < wallY()) { low = false; root.classList.add("qayt"); }
+    if (wall || step <= 0 || performance.now() - lastUp > 250) return;
+    var w = wallY();
+    if (from > w + 2 && y - step < w) hold(w);
+  }, { passive: true });
+
   /* Mahsulotlar */
   function card(p) {
     var on = state.picked.indexOf(p.id) > -1;

@@ -40,6 +40,12 @@ button{cursor:pointer}
 .tel{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:22px;background:var(--peach);color:var(--brand-2);font-weight:800;text-decoration:none;font-variant-numeric:tabular-nums}
 .menu-btn{display:none}
 
+/* Tez tepaga surilganda avval mahsulotlar boshida to‘xtaydi, rasmga keyingi surishda chiqadi. Barmoq uchun shu yerda, sichqoncha uchun script.js da */
+html{scrollbar-gutter:stable}
+html.tur{overflow:hidden}
+.tepa{height:0;scroll-snap-align:start}
+@media (pointer:coarse){html{scroll-snap-type:y proximity}.shop{scroll-snap-align:start;scroll-snap-stop:always}html.qayt{scroll-snap-type:y mandatory}.qayt .tepa{scroll-snap-align:none}}
+
 /* Birinchi ekran: do‘kon ichi. --p: 0 tepada, 1 mahsulotlar rasmni yopganda (script.js) */
 .hero{--p:0;--z:.9;position:sticky;top:var(--top);height:calc(100svh - var(--top) - var(--bar) - 30px);min-height:440px;overflow:hidden;background:var(--bg)}
 .hero.past{visibility:hidden}
