@@ -65,26 +65,36 @@
     c.animate([{ transform: "none", opacity: 1 }, { transform: "translate(" + x + "px," + y + "px) scale(.15)", opacity: .5 }], { duration: 550, easing: "cubic-bezier(.5,0,.3,1)" });
     setTimeout(function () { c.remove(); }, 540);
   }
-  var hero = $("hero"), tick = false;
-  function walk() {
-    tick = false;
-    var p = Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight));
-    hero.classList.toggle("past", p === 1);
-    hero.style.setProperty("--p", calm.matches ? 0 : p.toFixed(4));
-  }
-  function onScroll() { if (!tick) { tick = true; requestAnimationFrame(walk); } }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  walk();
+  /* Birinchi ekran: brauzer surishga bog‘langan animatsiyani bilmasa, shu yerda yumshoq yuritiladi */
+  if (!CSS.supports("animation-timeline", "scroll()") && !calm.matches) (function () {
+    var hero = $("hero"), q = function (s) { return hero.querySelector(s); };
+    var mid = q(".mid"), left = q(".left"), right = q(".right"), text = q(".hero-text");
+    var size, zoom, now = -1, busy = false;
+    function measure() { size = hero.offsetHeight; zoom = parseFloat(getComputedStyle(hero).getPropertyValue("--z")) - 1; go(); }
+    function go() { if (!busy) { busy = true; requestAnimationFrame(step); } }
+    function step() {
+      var to = Math.min(1, Math.max(0, window.scrollY / size)), d = to - now;
+      if (now < 0 || Math.abs(d) < .001) now = to; else now += d * .3;
+      mid.style.transform = "scale(" + (1 + now * zoom) + ")";
+      left.style.transform = "translate3d(" + now * -45 + "%,0,0)";
+      right.style.transform = "translate3d(" + now * 45 + "%,0,0)";
+      text.style.transform = "translate3d(0," + now * -90 + "px,0)";
+      text.style.opacity = Math.max(0, 1 - now * 2.8);
+      if (now !== to) requestAnimationFrame(step); else busy = false;
+    }
+    window.addEventListener("scroll", go, { passive: true });
+    window.addEventListener("resize", measure);
+    measure();
+  })();
 
   /* Sichqoncha yoki trekpad bilan tez tepaga surilsa, mahsulotlar boshida to‘xtaydi.
      Rasmga o‘tish uchun yana bir marta suriladi. */
   var root = document.documentElement, wall = null;
   function wallY() { return Math.round($("narxlar").getBoundingClientRect().top + window.scrollY - document.querySelector(".top").offsetHeight + 1); }
   function jump(y) { window.scrollTo({ top: y, behavior: "instant" }); }
-  function free() { if (wall) { clearTimeout(wall.quiet); wall = null; root.classList.remove("tur"); } }
+  function free() { if (wall) { clearTimeout(wall.quiet); wall = null; start = window.scrollY; root.classList.remove("tur"); } }
   function hold(to) {
-    var from = window.scrollY, t0 = performance.now(), me = wall = { t: t0, size: Infinity, quiet: 0 };
+    var from = window.scrollY, t0 = performance.now(), me = wall = { t: t0, last: t0, low: Infinity, quiet: 0 };
     root.classList.add("tur");
     me.quiet = setTimeout(free, 300);
     (function glide(now) {
@@ -99,27 +109,29 @@
   window.addEventListener("touchstart", function (e) {
     if (e.touches.length > 1) return;
     root.classList.remove("qayt");
-    low = window.scrollY > wallY() + 2;
+    low = window.scrollY > wallY() + 40;
   }, { passive: true });
-  var lastY = window.scrollY, lastUp = 0;
+  var lastY = window.scrollY, lastUp = 0, start = lastY, lastWheel = 0;
   window.addEventListener("wheel", function (e) {
     if (e.ctrlKey) return;
     var size = Math.abs(e.deltaY), now = performance.now();
+    if (e.deltaY > 0 || now - lastWheel > 150) start = window.scrollY;
+    lastWheel = now;
     lastUp = e.deltaY < 0 ? now : 0;
     if (!wall) return;
-    /* Inersiya kamayib boradi: kuch birdan oshsa, bu yangi surish */
-    if (e.deltaY > 0 || (now - wall.t > 350 && size > wall.size * 1.6 + 8)) { free(); return; }
-    wall.size = size;
+    /* Inersiya kamayib boradi: tanaffus bo‘lsa yoki kuch yana oshsa, bu yangi surish */
+    if (e.deltaY > 0 || (now - wall.t > 260 && (now - wall.last > 80 || size > wall.low * 1.5 + 4))) { free(); return; }
+    wall.low = Math.min(wall.low, size); wall.last = now;
     clearTimeout(wall.quiet);
-    wall.quiet = setTimeout(free, Math.max(140, 300 - (now - wall.t)));
+    wall.quiet = setTimeout(free, Math.max(90, 280 - (now - wall.t)));
   }, { passive: true });
   window.addEventListener("scroll", function () {
-    var y = window.scrollY, step = lastY - y, from = lastY;
+    var y = window.scrollY, step = lastY - y;
     lastY = y;
     if (low && y < wallY()) { low = false; root.classList.add("qayt"); }
     if (wall || step <= 0 || performance.now() - lastUp > 250) return;
     var w = wallY();
-    if (from > w + 2 && y - step < w) hold(w);
+    if (start > w + 40 && y - step < w) hold(w);
   }, { passive: true });
 
   /* Mahsulotlar */
